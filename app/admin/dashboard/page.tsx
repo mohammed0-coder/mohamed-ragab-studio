@@ -176,7 +176,13 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <div className="analytics-cards">
             <div><span>الزوار</span><strong>{analytics.currentVisitors.toLocaleString("ar-EG")}</strong><small className={`trend-${analytics.trend}`}>{analytics.changePercent > 0 ? "+" : ""}{analytics.changePercent}% مقارنة بالفترة السابقة</small></div>
             <div><span>الزيارات المسجلة</span><strong>{analytics.currentViews.toLocaleString("ar-EG")}</strong><small>{analytics.label}</small></div>
+            <div><span>المتصفحون الآن</span><strong>{analytics.onlineUsers.toLocaleString("ar-EG")}</strong><small className="trend-up">● تحديث خلال 90 ثانية</small></div>
             <div className={`analytics-status trend-${analytics.trend}`}><span>حالة الأداء</span><strong>{analytics.trend === "up" ? "الموقع يتحسن" : analytics.trend === "down" ? "يوجد هبوط" : "مستقر"}</strong><small>{analytics.trend === "up" ? "النمو الحالي جيد." : analytics.trend === "down" ? "راجع المحتوى ومصادر الزيارات." : "الأداء قريب من مستواه السابق."}</small></div>
+          </div>
+          <div className="analytics-page-kpis" aria-label="زيارات الصفحات المهمة">
+            <div><span>صفحة الأعمال</span><strong>{(analytics.pageVisits.projects || 0).toLocaleString("ar-EG")}</strong></div>
+            <div><span>من نحن</span><strong>{(analytics.pageVisits.about || 0).toLocaleString("ar-EG")}</strong></div>
+            <div><span>الخدمات</span><strong>{(analytics.pageVisits.services || 0).toLocaleString("ar-EG")}</strong></div>
           </div>
           <div className="analytics-chart" aria-label={`Analytics ${period}`}>
             {analytics.series.map((point) => <div className="analytics-bar-wrap" key={point.bucket} title={`${point.bucket}: ${point.visitors}`}><div className="analytics-bar" style={{ height: `${Math.max(4, Math.min(100, point.visitors * 100 / Math.max(1, ...analytics.series.map((item) => item.visitors))))}%` }} /><span>{point.bucket}</span></div>)}

@@ -8,6 +8,8 @@ export type AnalyticsSummary = {
   currentVisitors: number;
   previousVisitors: number;
   currentViews: number;
+  onlineUsers: number;
+  pageVisits: { projects?: number; about?: number; services?: number };
   changePercent: number;
   trend: "up" | "down" | "stable";
   series: { bucket: string; visitors: number; views: number }[];

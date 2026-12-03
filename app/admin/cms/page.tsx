@@ -5,6 +5,7 @@ import { getSiteSettings } from "@/lib/site-settings";
 import { CMS_DEFAULTS, type CmsPageData, type CmsPageKey } from "@/lib/cms";
 import { discardCmsDraft, publishCmsDraft, saveCmsDraft, saveContactSettings, saveServiceCms, saveClientCms, setFeaturedProject } from "@/app/admin/cms/actions";
 import type { Project } from "@/lib/types";
+import { AdminUploader } from "@/components/admin-uploader";
 
 export const dynamic = "force-dynamic";
 const sections: Array<{ key: CmsPageKey | "services" | "clients" | "team" | "portfolio"; label: string }> = [
@@ -65,6 +66,7 @@ export default async function CmsAdmin({ searchParams }: { searchParams: Promise
           <div className="cms-editor-grid">
             {Object.entries(content).map(([key,value]) => <Field key={key} name={key} label={key} value={value} multiline={/description|body|title|headline|caption/.test(key)} />)}
           </div>
+          {section === "about" && <AdminUploader fieldName="about_image_url" bucket="site-assets" folder="about" />}
           <div className="admin-editor-actions"><button className="admin-button" type="submit" formNoValidate onClick={(event) => { const form = (event.currentTarget as HTMLButtonElement).form; if (!form) return; const fields = Object.fromEntries(Array.from(form.querySelectorAll("[name]")).filter((input: any) => input.name !== "fields" && input.name !== "key").map((input: any) => [input.name, input.value])); const hidden = form.querySelector<HTMLInputElement>('input[name="fields"]'); if (hidden) hidden.value = JSON.stringify(fields); }}>Save Draft</button><button className="admin-secondary" type="submit" formAction={publishCmsDraft}>Publish</button><button className="admin-secondary" type="submit" formAction={discardCmsDraft}>Cancel Changes</button><Link className="admin-secondary" href={`/admin/cms/preview?key=${cmsKey}`} target="_blank">Preview Draft</Link></div>
         </form>
       </section> : null}

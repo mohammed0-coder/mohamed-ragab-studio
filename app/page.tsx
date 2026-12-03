@@ -46,7 +46,7 @@ export default async function Home() {
 
     <section className="content-wrap services-home">
       <div className="section-head"><div><div className="eyebrow"><T ar="ما نفعله" en="What we do" /></div><h2><T ar={<>فكرة واحدة،<br />طرق كثيرة.</>} en={<>One idea,<br />many ways.</>} /></h2></div><p><T ar="من أول سؤال استراتيجي إلى آخر تفصيلة رقمية؛ نعمل معك على الصورة كاملة." en="From the first strategic question to the final digital detail, we work with you on the whole picture." /></p></div>
-      <div className="service-list">{services.slice(0, 4).map(s => <div className="service-row" key={s.id}><Link href={`/contact?service=${encodeURIComponent(s.title)}`}><ContentText ar={s.title} en={s.title_en || s.title} /></Link></div>)}</div>
+      <div className="service-list">{services.slice(0, 4).map(s => <div className="service-row" key={s.id}><Link href={`/contact?service=${encodeURIComponent(s.title)}`}><ContentText ar={s.title} en={s.title_en} /></Link></div>)}</div>
       <div style={{ marginTop: 28 }}><Link className="text-link" href="/services"><T ar="اكتشف خدماتنا ↙" en="Explore our services ↙" /></Link></div>
     </section>
 
@@ -57,7 +57,7 @@ export default async function Home() {
 
     <section className="content-wrap section">
       <div className="section-head"><div><div className="eyebrow"><T ar="مختارات من أعمالنا" en="A few more projects" /></div><h2><T ar={<>أثرٌ وراء<br />كل فكرة.</>} en={<>Impact behind<br />every idea.</>} /></h2></div><Link className="text-link" href="/projects"><T ar="استكشف الأعمال ↙" en="Explore the work ↙" /></Link></div>
-      <div className="project-rows">{featured.map((p) => <Link className="project-row" href={`/projects/${p.slug}`} key={p.id}><span className="project-row-title"><strong><ContentText ar={p.title} /></strong><small><ContentText ar={p.client_name} /> · <ContentText ar={p.category} /></small></span><span className="project-row-preview">{p.cover_image && <img src={p.cover_image} alt="" loading="lazy" />}<b>↗</b></span></Link>)}</div>
+      <div className="project-rows">{featured.map((p, i) => <Link className="project-row" href={`/projects/${p.slug}`} key={p.id}><span className="project-row-number">{String(i + 1).padStart(2, "0")}</span><span className="project-row-title"><strong><ContentText ar={p.title} /></strong><small><ContentText ar={p.client_name} /> · <ContentText ar={p.category} /></small></span><span className="project-row-preview">{p.cover_image && <img src={p.cover_image} alt="" loading="lazy" />}<b>↗</b></span></Link>)}</div>
     </section>
     <CmsFooterCta />
   </>;

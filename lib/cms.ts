@@ -23,6 +23,7 @@ export const CMS_DEFAULTS: Record<CmsPageKey, CmsPageData> = {
     kicker_en: "Independent creative studio",
     title_en: "We make the difference when ideas become presence.",
     description_en: "We connect strategy, creativity, and technology to build brands and experiences people can see, understand, and remember.",
+    about_image_url: "",
     idea_label_ar: "فكرتنا",
     idea_label_en: "Our idea",
     idea_title_ar: "الإبداع عندنا ليس طبقة فوق الفكرة؛ هو الطريقة التي تصل بها الفكرة.",

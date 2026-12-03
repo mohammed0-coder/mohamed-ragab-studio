@@ -1086,3 +1086,54 @@ html[data-theme="dark"] .admin-dashboard-shell{background:#11120f!important;colo
 .cms-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cms-editor-grid .admin-field:has(textarea){grid-column:1/-1}.admin-status-pill{border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:10px}.admin-flash{margin:16px var(--gutter);padding:12px 14px;border:1px solid var(--line);background:var(--surface);font-size:11px}.admin-note-block{display:flex;justify-content:space-between;gap:20px;padding:16px;border:1px solid var(--line);background:var(--surface);margin-top:16px}.admin-note-block span{color:var(--muted);font-size:11px}.cms-preview-card{display:grid;gap:18px}.cms-preview-card article{border-bottom:1px solid var(--line);padding-bottom:16px}.cms-preview-card article small{display:block;color:var(--muted);font-size:9px;letter-spacing:.08em;text-transform:uppercase}.cms-preview-card article p{margin:8px 0 0;white-space:pre-line;font-size:16px;line-height:1.9}
 @media(max-width:900px){.service-discovery-tabs{grid-template-columns:repeat(2,1fr)}.service-discovery-panel{grid-template-columns:1fr}.service-discovery-meta{border-inline-start:0;border-top:1px solid var(--line);padding:22px 0 0}.cms-editor-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.client-marquee-item{min-width:145px;height:74px;padding:14px}.client-marquee-item img{max-height:34px}.service-discovery-tabs{grid-template-columns:1fr}.service-discovery-tabs button{min-height:88px;padding:16px}.about-v11-statement h2{font-size:clamp(38px,11.5vw,72px)}.about-v11-grid article{padding:20px}.admin-note-block{display:grid}.global-cta .cta-action-row{margin-top:12px}}
+
+/* ===== MRS UI recovery: hero subtitle, About + Services (Acadio-style) ===== */
+.acadio-hero .hero-subtitle-wrapper{position:static!important;inset:auto!important;max-width:360px;margin:clamp(24px,4vh,40px) 0 0!important;z-index:auto}
+.acadio-hero .hero-composition{justify-content:flex-start}
+html[data-language=ar] .acadio-hero .hero-subtitle{text-align:right}
+html[data-language=en] .acadio-hero .hero-subtitle{text-align:left}
+
+.about-band{position:relative;height:clamp(180px,30vw,400px);margin-top:clamp(24px,4vw,56px);background-color:var(--ink);background-image:var(--about-band-image,none);background-size:cover;background-position:center;overflow:hidden}
+.about-band-notch{position:absolute;top:0;left:50%;width:clamp(120px,22vw,320px);height:clamp(40px,7vw,100px);transform:translateX(-50%);background:var(--bg);clip-path:polygon(0 0,100% 0,50% 100%)}
+.about-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-areas:". label" "title body";column-gap:clamp(24px,5vw,80px);row-gap:clamp(18px,3vw,36px);padding-block:clamp(48px,8vw,110px);border-bottom:1px solid var(--line)}
+.about-split-label{grid-area:label;margin:0}
+.about-split-title{grid-area:title;margin:0;font-size:clamp(34px,4.6vw,64px);font-weight:300;line-height:1.1;letter-spacing:-.03em}
+.about-split-body{grid-area:body;min-width:0}
+.about-lead{margin:0 0 1.2em;font-size:clamp(18px,2vw,26px);line-height:1.7;color:var(--ink)}
+.about-lead:last-child{margin-bottom:0}
+.about-accordion{border-top:1px solid var(--line)}
+.about-accordion-item{border-bottom:1px solid var(--line)}
+.about-accordion-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border:0;background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.about-accordion-title{font-size:clamp(20px,2.2vw,30px);font-weight:300;letter-spacing:-.02em}
+.about-accordion-icon{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--muted);transition:transform .5s var(--ease),background .3s,color .3s}
+html[dir=rtl] .about-accordion-icon svg{transform:scaleX(-1)}
+.about-accordion-item.is-open .about-accordion-icon{background:var(--ink);color:var(--bg);transform:rotate(90deg)}
+html[dir=rtl] .about-accordion-item.is-open .about-accordion-icon{transform:rotate(-90deg)}
+.about-accordion-panel{overflow:hidden}
+.about-accordion-panel p{margin:0;padding:0 0 28px;max-width:62ch;font-size:16px;line-height:1.95;color:var(--muted)}
+
+.service-stack{margin-top:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
+.service-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:clamp(24px,5vw,80px);row-gap:20px;padding-block:clamp(40px,6vw,88px);border-bottom:1px solid var(--line)}
+.service-block-head{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.service-block-number{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:14px}
+.service-block-head h2{margin:0;font-size:clamp(34px,4.6vw,64px);font-weight:300;line-height:1.1;letter-spacing:-.03em}
+.service-block-lead{margin:0 0 28px;font-size:clamp(18px,2vw,26px);line-height:1.7}
+.service-block-list{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:8px;color:var(--muted);font-size:16px;line-height:1.8}
+@media(max-width:800px){
+  .about-split{grid-template-columns:1fr;grid-template-areas:"label" "title" "body"}
+  .service-block{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.about-accordion-icon{transition:none}}
+
+/* Global scrollbar follows the active language direction and the selected theme. */
+html{scrollbar-width:thin;scrollbar-color:var(--accent) var(--surface)}
+html::-webkit-scrollbar{width:11px;height:11px}html::-webkit-scrollbar-track{background:var(--surface)}html::-webkit-scrollbar-thumb{background:var(--accent);border:3px solid var(--surface);border-radius:999px}html::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+
+/* From Uiverse.io by Cybercom682 - https://uiverse.io/Cybercom682/empty-wolverine-58 | MIT */
+.status-alert{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:10px;border-inline-start:4px solid;line-height:1.5;font-size:11px;transition:transform .2s var(--ease),background .2s}.status-alert:hover{transform:scale(1.01)}.status-alert svg{width:18px;height:18px;flex:0 0 auto}.status-alert-label{font-weight:700}.status-alert-message{color:inherit}.status-alert-success{background:#e9f8ee;color:#176b35;border-color:#32a852}.status-alert-info{background:#eaf2ff;color:#164d9b;border-color:#2878dd}.status-alert-warning{background:#fff7e2;color:#79560a;border-color:#d59a00}.status-alert-error{background:#fff0f0;color:#9b1c1c;border-color:#d84343}html[data-theme=dark] .status-alert-success{background:#123d25;color:#c1f1d0}html[data-theme=dark] .status-alert-info{background:#102e55;color:#c7ddff}html[data-theme=dark] .status-alert-warning{background:#45340b;color:#ffe7a1}html[data-theme=dark] .status-alert-error{background:#4d1818;color:#ffcaca}
+
+/* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/dull-dragonfly-5 | MIT */
+.admin-upload-card{display:grid!important;place-items:center;min-height:0!important;padding:0!important;border:0!important;background:transparent;color:var(--muted)}.admin-upload-card input[type=file]{display:none}.admin-upload-label{width:min(100%,620px);display:grid;place-items:center;gap:8px;padding:28px 32px;border:2px dashed var(--muted);border-radius:28px;background:var(--surface);text-align:center;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}.admin-upload-label:hover,.admin-upload-label:focus-within{border-color:var(--accent);background:color-mix(in srgb,var(--surface) 86%,var(--accent));transform:translateY(-2px)}.admin-upload-label svg{width:48px;height:40px;fill:var(--muted)}.admin-upload-label>span{font-size:13px;color:var(--ink)}.admin-upload-label small{width:auto!important;font-size:10px}.admin-upload-label b{padding:7px 14px;border-radius:9px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:500}.admin-upload-card .status-alert{margin-top:10px;max-width:620px}
+.team-photo-fallback{display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--ink));color:var(--bg);font-size:clamp(42px,7vw,76px);font-weight:300}
+.analytics-page-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:18px;background:var(--line)}.analytics-page-kpis>div{padding:16px;background:var(--surface)}.analytics-page-kpis span,.analytics-page-kpis strong{display:block}.analytics-page-kpis span{font-size:10px;color:var(--muted)}.analytics-page-kpis strong{margin-top:8px;font-size:23px;font-weight:300}
+@media(max-width:600px){.analytics-page-kpis{grid-template-columns:1fr}.admin-upload-label{padding:24px 16px;border-radius:22px}}
